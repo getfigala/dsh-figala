@@ -1,0 +1,22 @@
+{
+  "name": "dsh-figala",
+  "version": "0.1.0",
+  "description": "Put an app online from DSH: skills and the hosted MCP server of Figala, an app platform in the EU. Deploys a local folder without an account; the user claims the app with a link.",
+  "keywords": ["dsh-plugin", "dsh", "deploy", "hosting", "postgres", "mcp", "figala"],
+  "license": "MIT",
+  "author": "Figala",
+  "homepage": "https://figala.dev/docs/agents",
+  "repository": { "type": "git", "url": "git+https://github.com/getfigala/dsh-figala.git" },
+  "bugs": "https://github.com/getfigala/dsh-figala/issues",
+  "type": "module",
+  "icon": "./icon.svg",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "cordis.patch.yml", "icon.svg", "locale", "docs", "skills"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,12 @@
+# Two rows: the Figala skills (plain text files from this package), and the plugin that registers the hosted MCP server.
+- insert:
+    - id: figala-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: figala
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-figala/package.json')), 'skills')
+    - id: figala
+      name: dsh-figala
