@@ -1,6 +1,6 @@
 {
   "name": "dsh-figala",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Put an app online from DSH: skills and the hosted MCP server of Figala, an app platform in the EU. Deploys a local folder without an account; the user claims the app with a link.",
   "keywords": ["dsh-plugin", "dsh", "deploy", "hosting", "postgres", "mcp", "figala"],
   "license": "MIT",

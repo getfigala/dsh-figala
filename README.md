@@ -6,10 +6,11 @@ Put an app online from [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ## Install
 
 ```sh
-dsh plugin --profile web add github:getfigala/dsh-figala
+dsh plugin --profile web add dsh-figala
 ```
 
-In DSH Desktop open **Plugins**, choose **Add plugin**, and enter `github:getfigala/dsh-figala`. There is no build step and no install script.
+In DSH Desktop open **Plugins**, choose **Add plugin**, and enter `dsh-figala`. The GitHub address `github:getfigala/dsh-figala` installs the same
+plugin. There is no build step and no install script.
 
 ## Try it
 

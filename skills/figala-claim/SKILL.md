@@ -24,8 +24,8 @@ one Postgres, variables); `config.warnings` in the result lists what waits for t
 
 ## 2. Hand it over
 
-1. Give the user `claim_url` exactly as it came, and say what it does: it opens Figala, they sign in (GitHub), check
-   where the request came from, and accept. The app then moves into their own account.
+1. Give the user `claim_url` exactly as it came, and say what it does: it opens Figala, they sign in (email, GitHub
+   or Google), check where the request came from, and accept. The app then moves into their own account.
 2. The link works for 15 minutes and only once. Deploying again gives the same link while it works. A new one
    (`figala claim`) cancels the previous one, so ask for it only when the old one has expired.
 3. `figala claim --wait` waits until the user has claimed it. `figala claim --status` only reads the state
