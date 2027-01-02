@@ -10,7 +10,7 @@ Ask the agent to put your app online. It deploys the folder you are working in, 
 
 ## Without an account
 
-The first deploy works before you sign up. The app is private and lives one hour; the agent gives you a link to keep it. Open the link
+The first deploy works before you sign up. The app is private and waits a few hours for you; the agent gives you a link to keep it. Open the link
 and create an account with your email address, or with GitHub or Google where those sites open.
 
 ## With an account

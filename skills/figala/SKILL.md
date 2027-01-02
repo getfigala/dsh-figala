@@ -24,8 +24,10 @@ Do not install anything on the user's machine without asking.
 ## 2. Signing in
 
 - Start with `whoami` (tool) or `figala whoami --json`.
-- **Not signed in and the code is in a local folder:** deploy it anyway. It works before sign-in, and the user claims it
-  later with a link (skill `figala-claim`).
+- **Not signed in, and the user has a Figala account** (they say so, or they ask for "my Figala account" or "my Figala
+  project"): sign in first, as below. An app deployed before that is not in their account until they claim it.
+- **Not signed in, no account yet, and the code is in a local folder:** deploy it. It works before sign-in, and the user
+  claims it later with a link (skill `figala-claim`).
 - **Sign-in needed:** `figala login --json` prints a link and a code and exits with 3. Give the link to the user. When they
   approve, run `figala login --continue`. On the local MCP server, the `login` tool does the same. The hosted MCP server
   signs in by itself (OAuth in the browser).

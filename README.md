@@ -27,7 +27,7 @@ There the agent works through the `figala` command line; the hosted MCP server i
 - "Put this app online with a Postgres database."
 - "Why did the last deploy fail? Fix it and deploy again."
 
-A local folder deploys without an account: the app is private, lives one hour, and the agent gives you a link to keep it. Press **Connect Figala**
+A local folder deploys without an account: the app is private, waits a few hours for you, and the agent gives you a link to keep it. Press **Connect Figala**
 on the plugin's page to work with your own projects.
 
 ## What is in it

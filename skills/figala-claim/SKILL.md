@@ -1,13 +1,17 @@
 ---
 name: figala-claim
-description: Deploy an app to Figala before the user has an account, then hand it over with a claim link. The deployment is private until claimed, lives one hour without a claim, and the link works for 15 minutes. Use when the user wants to try Figala without signing up, when figala whoami says nobody is signed in, or when a deploy result contains claim_url.
+description: Deploy an app to Figala before the user has an account, then hand it over with a claim link. The deployment is private until claimed and is deleted after a few hours without a claim. Use when the user has no Figala account yet or wants to try Figala without signing up, or when a deploy result contains claim_url. A user who has an account signs in first (figala login).
 license: MIT
 ---
 
 # Deploy before sign-in, then claim
 
 A folder can be deployed with nobody signed in. The app runs at its own address, but only the person who claims it can
-open it. Without a claim it is deleted after one hour.
+open it. Without a claim it is deleted after a few hours; the result says when.
+
+**The user has an account already** (they say so, or they ask for "my Figala account" or "my Figala project"): sign in
+before you deploy, otherwise the app lands outside their account. `figala login --json` prints a link for the user; after
+they approved it run `figala login --continue`, then deploy. Local MCP: the `login` tool, twice.
 
 ## 1. Deploy
 
@@ -26,8 +30,9 @@ one Postgres, variables); `config.warnings` in the result lists what waits for t
 
 1. Give the user `claim_url` exactly as it came, and say what it does: it opens Figala, they sign in (email, GitHub
    or Google), check where the request came from, and accept. The app then moves into their own account.
-2. The link works for 15 minutes and only once. Deploying again gives the same link while it works. A new one
-   (`figala claim`) cancels the previous one, so ask for it only when the old one has expired.
+2. Do it as soon as you have the link, also while the app is still being built. It works once, as long as the app waits
+   (`claim_expires_at`). Deploying again gives the same link. A new one (`figala claim`) cancels the previous one, so ask
+   for it only when the old one has expired.
 3. `figala claim --wait` waits until the user has claimed it. `figala claim --status` only reads the state
    (`active`, `claimed`, `expired`).
 4. Never open the link yourself, never send it to anyone else: whoever accepts it gets the app.
