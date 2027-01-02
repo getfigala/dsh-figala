@@ -12,6 +12,16 @@ dsh plugin --profile web add dsh-figala
 In DSH Desktop open **Plugins**, choose **Add plugin**, and enter `dsh-figala`. The GitHub address `github:getfigala/dsh-figala` installs the same
 plugin. There is no build step and no install script.
 
+### Qwen Code
+
+The same skills work in [Qwen Code](https://github.com/QwenLM/qwen-code) as an extension:
+
+```sh
+qwen extensions install https://github.com/getfigala/dsh-figala
+```
+
+There the agent works through the `figala` command line; the hosted MCP server is not part of the Qwen Code extension.
+
 ## Try it
 
 - "Put this app online with a Postgres database."
@@ -27,6 +37,7 @@ on the plugin's page to work with your own projects.
 | `skills/` | Seven skills in plain text: the way in, deploying, claiming an app, failed deploys, databases, WordPress, agency work |
 | `index.js` | Registers the MCP server `https://mcp.figala.dev/mcp`, its account on the Plugins page, and five sentences for the model about when to use the plugin |
 | `cordis.patch.yml` | The two rows that load them |
+| `qwen-extension.json`, `QWEN.md` | The same skills as a Qwen Code extension, with three rules for the model |
 
 ## What runs, and where data goes
 
@@ -39,7 +50,7 @@ on the plugin's page to work with your own projects.
 
 ## Tested with
 
-DSH 0.4.0-rc.2.
+DSH 0.4.0-rc.2. Qwen Code 0.36.1.
 
 ## Help
 

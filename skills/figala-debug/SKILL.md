@@ -15,6 +15,9 @@ license: MIT
 
 A failed deployment never replaces the running version: the previous one keeps serving.
 
+While a deployment is `starting`, `deployment_status` can carry a `hint`: nothing accepts connections on the port, or the health
+path answers with an error status. Act on it, there is no need to wait for the ten-minute limit.
+
 With a connected GitHub repository the failure is also a red commit status (`Figala: <project>/<service>`). If the user
 wants an agent to open a pull request with the fix whenever a push fails to deploy, the ready GitHub Actions workflow is at
 https://figala.dev/docs/fix-failed-deploys (the user sets it up; the page lists what it needs).
@@ -22,12 +25,13 @@ https://figala.dev/docs/fix-failed-deploys (the user sets it up; the page lists 
 | `failure.code` | Usual cause | Fix |
 |---|---|---|
 | `build.step_failed` | the build command or dependency installation failed | read the build log; fix `package.json`, the lockfile or `build` in `figala.toml` |
-| `build.oom`, `build.timeout` | the build needs more memory or time than the plan allows | lighter build, or a larger plan |
+| `build.oom`, `build.timeout` | the build needs more than 2 GiB of memory or 30 minutes; both are the same on every plan | a lighter build, or build the image elsewhere (GitHub Actions, for example) and set `image` in `figala.toml` |
 | `build.variables_unresolved`, `deploy.variables_unresolved` | a variable refers to a database, bucket or service that does not exist | `get_env`; create it, or fix the name in the reference |
 | `deploy.crash_loop` | the app exits right after start | runtime log: missing module, wrong `start` command, a missing variable |
 | `deploy.health_timeout` | the app does not answer on its port | listen on `PORT` and `0.0.0.0`; check `health` in `figala.toml` |
 | `deploy.oom` | the app uses more memory than its size | fix the leak, or a larger `size` |
 | `deploy.predeploy_failed`, `deploy.predeploy_timeout` | the `predeploy` command (migration) failed | run it by hand with `run_job` and read the output |
+| `deploy.release_held` | another service of the same commit has the `predeploy` command, and it failed, so this one stayed on the old version | fix that deployment; this service follows by itself |
 | `deploy.cron_invalid` | a cron service without a valid `schedule` or `command` | five-field UTC schedule and a `command` |
 | `build.sandbox_*`, `deploy.objects_failed` | a Figala platform problem | deploy again later; if it repeats, tell the user to contact support |
 
@@ -36,6 +40,8 @@ https://figala.dev/docs/fix-failed-deploys (the user sets it up; the page lists 
 - Build log of a deployment: `logs` with `deployment_id` (`figala logs --build`).
 - Runtime log of a service: `logs` with `since` (`1h`, `30m`), `query`, `level`; oldest line first; pass `next_cursor`
   as `cursor` for older lines (`figala logs --since 1h -q error`).
+- A line that starts with `Figala:` is from the platform: the process stopped and was started again, it ran out of memory, or
+  a scheduled run failed. `project_status` has the same as `last_restart` and `last_run`, with what to do in `next_step`.
 - The log never shows secret variable values.
 
 ## 3. Run a command in the app's environment

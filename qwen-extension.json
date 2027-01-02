@@ -1,0 +1,6 @@
+{
+  "name": "figala",
+  "version": "0.1.1",
+  "description": "Put an app online from Qwen Code: seven skills for Figala, an app platform in the EU. Deploys a local folder without an account; the user claims the app with a link.",
+  "contextFileName": "QWEN.md"
+}

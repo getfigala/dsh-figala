@@ -13,18 +13,24 @@ First read the `figala` skill (the way in and sign-in). Tool names below are MCP
 | The code is | Do |
 |---|---|
 | in the current folder | local MCP `deploy` without `repo` (`figala deploy --json`); the project is created from the folder name or `figala.toml` |
-| in a GitHub repository | `connect_git` with `repo: "owner/name"` and `branch` (`figala git connect owner/name`), then `deploy` with `repo: true` |
+| in a GitHub repository | `create_project`, then `connect_git` with `repo: "owner/name"` and `branch` (`figala git connect owner/name`): it creates the service and starts the first build. In a project that has a service, `deploy` with `repo: true` after it |
 | not written yet, or a ready app (Umami, n8n, Ghost and others) | `list_templates`; a `direct` template: `deploy` with `template` (`figala templates deploy <id>`), it deploys into the project at once; a `repository` template: also `repo_name` (`figala templates deploy <id> --repo <name>`). Tell the user the template's `notes` (first sign-in, licence limits). A `starts_private` template (its first visitor becomes the admin) is private to the organization until setup: when it is live, the user opens the address, signs in with Figala and finishes the setup; only then `set_protection` with `none` (`figala protection off`) |
 
-- The hosted MCP server cannot see local files. For a folder, use the CLI: `npx -y figala@0.4.3 deploy --json`.
+- The hosted MCP server cannot see local files. For a folder, use the CLI: `npx -y figala@0.4.5 deploy --json`.
 - If Figala Deploy cannot see the repository, the result has `github_connect_url`: give it to the user, then call
   `connect_git` again.
+- Without a `figala.toml` a new app gets what its code asks for: a Postgres database and the migration command. `set_up` in the
+  result says what was made, `missing` says what you still have to do.
+- With a `figala.toml` that has several services, `figala deploy` deploys all of them from one upload (`also` in the result);
+  `--service <name>` deploys one. The migration runs once, before any of them goes live.
 - A push to the connected branch deploys by itself. A pull request gets a preview at its own address.
 
 ## 2. Wait until it is live
 
 `deploy` returns `deployment_id` at once. Call `deployment_status` with `deployment_id` and `wait_seconds: 50` until the
-status is `live` (or `failed`, then use the `figala-debug` skill). The app is at `https://<project>.figala.app`;
+status is `live` (or `failed`, then use the `figala-debug` skill). Live with a `first_answer` means that the first page
+fails: do what `next_step` says before you report success. The usual reason is a migration that never ran: `deploy` with
+`redeploy: true` and `predeploy: "<command>"` (`figala redeploy --predeploy "<command>"`). The app is at `https://<project>.figala.app`;
 `project_status` shows every address.
 
 The app must listen on the `PORT` environment variable, on `0.0.0.0` (not `localhost`).
